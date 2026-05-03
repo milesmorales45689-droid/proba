@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" type="image/png" href="skysnet.png">
+    <title>SkysNet</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background-color: #141414;
+            color: #fff;
+        }
+
+        /* SLIDER */
+        .slider-container {
+            position: relative;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .slider {
+            display: flex;
+            height: 100%;
+            transition: transform 0.9s cubic-bezier(0.25, 0.1, 0.25, 1);
+        }
+
+        .slide {
+            min-width: 100%;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            display: flex;
+            align-items: flex-end;
+        }
+
+        .slide::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(20,20,20,0.95) 0%, rgba(20,20,20,0.6) 40%, transparent 70%);
+        }
+
+        .slide-content {
+            position: relative;
+            z-index: 10;
+            max-width: 680px;
+            padding: 0 60px 120px 60px;
+        }
+
+        .slide-title {
+            font-size: 4.5rem;
+            font-weight: 700;
+            line-height: 1.05;
+            margin-bottom: 20px;
+            text-shadow: 0 4px 30px rgba(0,0,0,0.9);
+        }
+
+        .slide-description {
+            font-size: 1.35rem;
+            line-height: 1.45;
+            color: #ddd;
+            margin-bottom: 35px;
+        }
+
+        .btn-play {
+            background-color: #fff;
+            color: #000;
+            font-weight: 600;
+            padding: 14px 32px;
+            border-radius: 6px;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.3s;
+        }
+
+        .btn-play:hover {
+            background-color: #e50914;
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .prev, .next {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.65);
+            color: white;
+            border: none;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            font-size: 28px;
+            cursor: pointer;
+            z-index: 30;
+            transition: all 0.3s;
+        }
+
+        .prev:hover, .next:hover { background: #e50914; }
+        .prev { left: 40px; }
+        .next { right: 40px; }
+		.categories-container {
+            background-color: #000;
+            padding: 20px 0;
+            margin-bottom: 20px;
+        }
+
+        .categories-container a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 500;
+            transition: color 0.3s;
+            margin: 0 15px;
+            display: inline-block;
+        }
+
+        .categories-container a:hover {
+            color: #e50914;
+        }
+		.movie-container {
+    display: inline-block;
+    width: 250px;           /* vagy használd Tailwinddel: w-44 */
+    margin: 8px;
+}
+
+.movie-container img {
+    border-radius: 8px;
+    box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.3);
+    transition: all 0.3s;
+}
+
+.movie-container:hover img {
+    transform: scale(1.08);
+    box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.5);
+}
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGÁCIÓ -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-black/80 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-screen-2xl mx-auto px-10 py-5 flex items-center justify-between">
+            <img src="skysnet.png" alt="SkysNet" class="h-20">
+            <div class="flex gap-9 text-sm font-medium">
+                <a href="fooldal.html" class="hover:text-red-600 transition">Főoldal</a>
+                <a href="fooldal.html" class="hover:text-red-600 transition">Filmek</a>
+                <a href="sorozatok.html" class="hover:text-red-600 transition">Sorozatok</a>
+                <a href="SkysTV.html" class="hover:text-red-600 transition">SkysTV</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- SLIDER - KÉPEKKEL -->
+    <div class="slider-container">
+        <div class="slider" id="slider">
+
+            <!-- 1. slide -->
+            <div class="slide" style="background-image: url('https://media.themoviedb.org/t/p/w500_and_h282_face/mRLoD607hI2c5fNfCEuqPTFBzM3.jpg');">
+                <div class="slide-content">
+                    <h1 class="slide-title">Mennydörgők</h1>
+                    <p class="slide-description">A Marvel Studios merőben szokatlan antihős-csapatot toboroz össze: Jelena Belova, Bucky Barnes, Vörös Őr, Szellem, Kiképző és John Walker.</p>
+                    <button onclick="window.open('https://vk.com/video_ext.php?oid=1037217102&id=456239910&hd=2&autoplay=1', '_blank')" 
+                            class="btn-play">
+                        <i class="fa-solid fa-play"></i>
+                        <span>Lejátszás</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 2. slide -->
+            <div class="slide" style="background-image: url('https://image.tmdb.org/t/p/original/ApRxyHFuvv5yghedxXPJSm9FEDe.jpg');">
+                <div class="slide-content">
+                    <h1 class="slide-title">Superman</h1>
+                    <p class="slide-description">Harminc évvel ezelőtt Jor-El és Lara Lor-Van útnak indították újszülött fiukat, Kal-Elt a Földre, hogy megmentsék a Krypton pusztulásától.</p>
+                    <button onclick="window.open('https://vk.com/video_ext.php?oid=1037217102&id=456240251&hd=2&autoplay=1', '_blank')" 
+                            class="btn-play">
+                        <i class="fa-solid fa-play"></i>
+                        <span>Lejátszás</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 3. slide -->
+            <div class="slide" style="background-image: url('https://image.tmdb.org/t/p/original/wHhXxZcmF29hZUoRsUOqmGdNNma.jpg');">
+                <div class="slide-content">
+                    <h1 class="slide-title">Bűnösök</h1>
+                    <p class="slide-description">Az ikertestvérek visszatérnek szülővárosukba, hogy újrakezdjék az életüket. Ott azonban egy gonosz lény várja őket vissza...</p>
+                    <button onclick="window.open('https://vk.com/video_ext.php?oid=1037217102&id=456239746&hd=2&autoplay=1', '_blank')" 
+                            class="btn-play">
+                        <i class="fa-solid fa-play"></i>
+                        <span>Lejátszás</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 4. slide -->
+            <div class="slide" style="background-image: url('https://image.tmdb.org/t/p/original/yBDvgpyynDsbMyK21FoQu1c2wYR.jpg');">
+                <div class="slide-content">
+                    <h1 class="slide-title">A könyvelő 2</h1>
+                    <p class="slide-description">Amikor egy pénzügyekkel foglalkozó titkosügynök főnökével ismeretlen bérgyilkosok végeznek, a nő kénytelen megkeresni a titokzatos könyvelőt...</p>
+                    <button onclick="window.open('https://videa.hu/videok/film-animacio/filmvilag2-the-accountant-2-2025-79j6iYQCGM6$IuwXd', '_blank')" 
+                            class="btn-play">
+                        <i class="fa-solid fa-play"></i>
+                        <span>Lejátszás</span>
+                    </button>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Navigációs gombok -->
+        <button class="prev" onclick="moveSlide(-1)">❮</button>
+        <button class="next" onclick="moveSlide(1)">❯</button>
+    </div>
+
+    <!-- KERESŐ -->
+    <div class="max-w-2xl mx-auto -mt-8 relative z-10 px-6">
+        <input 
+            type="text" 
+            id="kereso" 
+            onkeyup="filmKereses()" 
+            placeholder="Keresés filmek és sorozatok között..." 
+            class="w-full bg-zinc-900 border border-zinc-700 focus:border-red-600 rounded-full py-4 px-8 text-lg focus:outline-none shadow-2xl">
+    </div>
+	 <div class="categories-container">
+        <a href="akcio.html" onclick="filterByCategory('Akció'); return false;">Akció</a>
+        <a href="animációs.html" onclick="filterByCategory('Animációs'); return false;">Animációs</a>
+        <a href="drama.html" onclick="filterByCategory('Dráma'); return false;">Dráma</a>
+        <a href="thriller.html" onclick="filterByCategory('Thriller'); return false;">Thriller</a>
+        <a href="horror.html" onclick="filterByCategory('Horror'); return false;">Horror</a>
+        <a href="romantikus.html" onclick="filterByCategory('Romantikus'); return false;">Romantikus</a>
+        <a href="sport.html" onclick="filterByCategory('Sport'); return false;">Sport</a>
+        <a href="vigjatek.html" onclick="filterByCategory('Vígjáték'); return false;">Vígjáték</a>
+        <a href="oneletrajz.html" onclick="filterByCategory('Önéletrajz'); return false;">Önéletrajz</a>
+        <a href="sci-fi fantasy.html" onclick="filterByCategory('Sci-fi/Fantasy'); return false;">Sci-fi/Fantasy</a>
+        <a href="marvel.html" onclick="filterByCategory('Marvel'); return false;">Marvel</a>
+        <a href="dc.html" onclick="filterByCategory('DC'); return false;">DC</a>
+		<a href="karácsonyi.html" onclick="filterByCategory('Karácsonyi'); return false;">Karácsonyi</a>
+    </div>
+	
+	<a href="test.html" class="movie-container">
+	<img src="https://www.themoviedb.org/t/p/w600_and_h900_face/nJO3vGXSCs1BtQTknFbF2xRfEeb.jpg">
+	</a>
+	<br>
+	A könyvelő 2
+	
+	
